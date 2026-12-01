@@ -99,6 +99,7 @@ namespace UnitTests.Infrastructure.McpServer.Tools
                 It.IsAny<QueryStatisticsOptions?>(),
                 It.IsAny<CancellationToken>()),
                 Times.Once);
+            mockReader.Verify(x => x.Dispose(), Times.Once); // reader owns the connection; must be closed
         }
         
         [Fact(DisplayName = "ESPT-004: ExecuteStoredProcedureTool handles exception from database context")]

@@ -78,7 +78,7 @@ namespace Core.Infrastructure.McpServer.Tools
 
                 // Use server database service with timeout context
                 var statisticsOptions = new QueryStatisticsOptions(includeIoStats, includeExecutionPlan);
-                IAsyncDataReader reader = await _serverDatabase.ExecuteStoredProcedureAsync(databaseName, procedureName, paramDict, timeoutContext, timeoutSeconds, statisticsOptions);
+                using IAsyncDataReader reader = await _serverDatabase.ExecuteStoredProcedureAsync(databaseName, procedureName, paramDict, timeoutContext, timeoutSeconds, statisticsOptions);
 
                 // Format results into a readable table
                 return await reader.ToToolResult(stopwatch);

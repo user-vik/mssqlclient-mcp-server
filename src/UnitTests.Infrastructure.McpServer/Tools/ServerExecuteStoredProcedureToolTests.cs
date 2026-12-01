@@ -108,6 +108,7 @@ namespace UnitTests.Infrastructure.McpServer.Tools
                 It.IsAny<QueryStatisticsOptions?>(),
                 It.IsAny<CancellationToken>()),
                 Times.Once);
+            mockReader.Verify(x => x.Dispose(), Times.Once); // reader owns the connection; must be closed
         }
         
         [Fact(DisplayName = "SESPT-005: ServerExecuteStoredProcedureTool handles exception from server database")]
@@ -207,6 +208,7 @@ namespace UnitTests.Infrastructure.McpServer.Tools
                 It.IsAny<QueryStatisticsOptions?>(),
                 It.IsAny<CancellationToken>()),
                 Times.Once);
+            mockReader.Verify(x => x.Dispose(), Times.Once); // reader owns the connection; must be closed
         }
     }
 }

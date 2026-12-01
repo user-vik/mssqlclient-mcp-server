@@ -83,7 +83,7 @@ Use 'get_stored_procedure_parameters' tool first to see what parameters are expe
                 }
                 
                 var statisticsOptions = new QueryStatisticsOptions(includeIoStats, includeExecutionPlan);
-                var reader = await _databaseContext.ExecuteStoredProcedureAsync(procedureName, paramDict, timeoutContext, timeoutSeconds, statisticsOptions);
+                using var reader = await _databaseContext.ExecuteStoredProcedureAsync(procedureName, paramDict, timeoutContext, timeoutSeconds, statisticsOptions);
 
                 // Format results into a readable table
                 return await reader.ToToolResult(stopwatch);
