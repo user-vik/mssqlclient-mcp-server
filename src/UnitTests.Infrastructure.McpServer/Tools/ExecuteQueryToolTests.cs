@@ -137,6 +137,7 @@ namespace UnitTests.Infrastructure.McpServer.Tools
                 It.IsAny<QueryStatisticsOptions?>(),
                 It.IsAny<CancellationToken>()),
                 Times.Once);
+            mockReader.Verify(x => x.Dispose(), Times.Once); // reader owns the connection; must be closed
         }
 
         [Fact(DisplayName = "EQT-007: ExecuteQueryTool executes query with timeout")]
@@ -183,6 +184,7 @@ namespace UnitTests.Infrastructure.McpServer.Tools
                 It.IsAny<QueryStatisticsOptions?>(),
                 It.IsAny<CancellationToken>()),
                 Times.Once);
+            mockReader.Verify(x => x.Dispose(), Times.Once); // reader owns the connection; must be closed
         }
         
         [Fact(DisplayName = "EQT-008: ExecuteQueryTool handles exception from database context")]
